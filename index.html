@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciencia al Parque 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://images.icon-icons.com/665/PNG/512/robot_icon-icons.com_60269.png">
+
+    <!-- Librería para convertir HTML a Imagen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* --- Estilos Generales --- */
+        :root {
+            --color-primario: #3b82f6;
+            --color-secundario: #1e40af;
+            --color-texto-claro: #f8fafc;
+            --color-texto-oscuro: #1e293b;
+            --color-fondo-tarjeta: rgba(255, 255, 255, 0.98);
+            --sombra-tarjeta: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --radio-borde: 22px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-texto-oscuro);
+            background: url("https://static.vecteezy.com/system/resources/previews/014/752/251/non_2x/digital-technology-worldwide-global-network-internet-connection-blue-background-abstract-cyber-tech-futuristic-planet-map-world-ai-big-data-innovation-5g-wireless-wifi-future-illustration-vector.jpg") no-repeat center center fixed;
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radio-borde);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* --- Encabezado --- */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-texto-claro);
+        }
+        
+        .header-logo {
+            width: 320px;
+            height: 180px;
+            border-radius: 32px;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 3px solid rgba(21, 0, 56, 0.7);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Buscador --- */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0 auto 2rem;
+            max-width: 500px;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--color-texto-claro);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        #search-input::placeholder { color: #bdc6e5; }
+        #search-input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- Navegación de Días --- */
+        .day-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .day-btn {
+            background-color: transparent;
+            color: var(--color-texto-claro);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .day-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--color-texto-claro);
+        }
+
+        .day-btn.active {
+            background-color: var(--color-texto-claro);
+            color: var(--color-secundario);
+            border-color: var(--color-texto-claro);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- Contenido de la Programación --- */
+        .schedule-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .schedule-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .schedule-card {
+            background-color: var(--color-fondo-tarjeta);
+            border-radius: var(--radio-borde);
+            padding: 2rem;
+            box-shadow: var(--sombra-tarjeta);
+            position: relative;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .schedule-card h2 {
+            font-size: 2rem;
+            color: var(--color-primario);
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        .download-btn {
+            background-color: #b4fbfd;
+            color: var(--color-secundario);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            background-color: #e2e8f0;
+            transform: scale(1.05);
+        }
+
+        .turn-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .turn-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .turn-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1.5rem;
+            display: inline-block;
+            border-radius: 50px;
+            font-weight: 700;
+        }
+        
+        .turn-1 { background-color: #b45309; color: #fffbeb; }
+        .turn-2 { background-color: #38af1e; color: #fffbeb; }
+        .turn-3 { background-color: #b91c1c; color: #fffbeb; }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #424242b5;
+            vertical-align: middle;
+        }
+
+        .schedule-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: var(--color-secundario);
+        }
+
+        .schedule-table tr:nth-child(even) {
+            background-color: #dcdcdc;
+        }
+
+        .schedule-table tr:hover {
+            background-color: #d7f3fd;
+        }
+        
+        .address-btn {
+            margin-left: 8px;
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--color-secundario);
+            background-color: #e0f2fe;
+            border: 1px solid var(--color-primario);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .address-btn:hover {
+            background-color: var(--color-primario);
+            color: var(--color-texto-claro);
+            transform: scale(1.05);
+        }
+
+        /* --- Estilos para Modals (Popups) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: var(--radio-borde);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 780px;
+            max-height: 84vh;
+            overflow-y: auto;
+            animation: slideIn 0.4s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: #aaa;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover { color: #333; }
+        
+        #modal-results h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-secundario);
+        }
+        
+        #modal-results-list {
+            list-style-type: none;
+        }
+        
+        #modal-results-list li {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+        }
+        
+        #modal-results-list .result-day {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+        }
+        
+        #modal-results-list .result-turn {
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+        
+        #address-modal-content {
+            text-align: center;
+        }
+        #address-modal-content h3 {
+            color: var(--color-secundario);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        #address-modal-content p {
+            font-size: 1.2rem;
+            color: var(--color-texto-oscuro);
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            display: inline-block;
+        }
+
+        hr {
+            width: 70%;      
+            margin: 12px auto 6px auto; 
+            border: none;      
+            border-top: 1px solid #0b0035;
+        }
+
+        /* --- Botón de Ayuda Flotante --- */
+        #help-btn {
+            position: fixed;
+            top: 50%;
+            right: 25px;
+            transform: translateY(-50%);
+            z-index: 999;
+            background-color: var(--color-primario);
+            color: var(--color-texto-claro);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        #help-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            animation-play-state: paused;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        
+        /* --- Estilos para la tabla del popup de roles --- */
+        #roles-modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        #roles-modal-table th, #roles-modal-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        #roles-modal-table th {
+            background-color: #f1f5f9;
+            color: var(--color-secundario);
+            font-weight: 700;
+        }
+
+        #roles-modal-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        #roles-modal-table td:first-child {
+            font-weight: 600;
+            color: var(--color-primario);
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .container { padding: 0.4rem; }
+            .header-logo { width: 220px; height: auto; }
+            .header h1 { font-size: 1.1rem; }
+            .day-nav { gap: 0.5rem; }
+            .day-btn { padding: 0.6rem 1rem; font-size: 0.9rem; }
+            .schedule-card { padding: 1.5rem 0;}
+            .card-header { flex-direction: column; gap: 1rem; }
+            .schedule-card h2 { font-size: 1.5rem; }
+            .schedule-table-container { overflow-x: auto; }
+            .modal-content { width: 95%; padding: 2rem 1.5rem;}
+            #help-btn { padding: 0.8rem 1rem; font-size: 0.9rem; right: 15px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botón de Ayuda Flotante -->
+    <button id="help-btn">¿Qué debo hacer? 🤔</button>
+
+    <div class="container">
+        <header class="header">
+            <img src="https://www.cauca.gov.co/SiteAssets/GobernacionCauca/assets/img/ImgGobCauca/inconosGobernacionHD/Logos-Gobernacio%CC%81n-del-Cauca-horizontal.png" alt="Logo del Evento" class="header-logo">
+            <h1>Programación Ciencia al Parque 2025</h1>
+            <p>EQUIPO SDEC - SEPTIEMBRE 2025</p>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar por nombre del encargado...">
+            </div>
+        </header>
+
+        <nav class="day-nav">
+            <button class="day-btn active" data-day="miercoles">MIÉRCOLES 24</button>
+            <button class="day-btn" data-day="jueves">JUEVES 25</button>
+            <button class="day-btn" data-day="viernes">VIERNES 26</button>
+        </nav>
+
+        <main>
+            <!-- MIÉRCOLES 24 -->
+            <section id="miercoles" class="schedule-content active">
+                <div class="schedule-card">
+                    <div class="card-header">
+                        <h2>MIÉRCOLES 24 / SEPTIEMBRE</h2>
+                        <button class="download-btn">⏬Descargar programación</button>
+                    </div>
+                    <div class="turn-section">
+                        <h3 class="turn-title turn-1">TURNO 1: 8:00 AM - 1:00 PM</h3>
+                        <div class="schedule-table-container">
+                            <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>UNICOMFACAUCA</td><td>Líder de la jornada</td><td>Julio Pineda</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Acompañamiento académico</td><td>Beatriz Lucumi</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Acompañamiento académico</td><td>Julisa Carvajal</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="turn-section">
+                        <h3 class="turn-title turn-2">TURNO 2: 1:00 PM - 6:00 PM</h3>
+                        <div class="schedule-table-container">
+                            <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)</td><td>Líder de la jornada</td><td>Sergio Hoyos</td></tr>
+                                    <tr><td>FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)</td><td>Acompañamiento académico</td><td>Keicy Tatiana Castro Aguiño</td></tr>
+                                    <tr><td>FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)</td><td>Acompañamiento académico</td><td>John Jairo Collazos Pinzón</td></tr>
+                                    <tr><td>FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)</td><td>Acompañamiento académico</td><td>Monica Gomez Sandoval</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Líder de la jornada</td><td>Jarvi Molano</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Acompañamiento académico</td><td>Paola Mejia</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Acompañamiento académico</td><td>Francy Riascos</td></tr>
+                                    <tr><td>UNICOMFACAUCA</td><td>Acompañamiento académico</td><td>Fernanda Alarcon</td></tr>
+                                    <tr><td>Parque Caldas </td><td>Logística</td><td>Equipo coordinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JUEVES 25 -->
+            <section id="jueves" class="schedule-content">
+                <div class="schedule-card">
+                     <div class="card-header">
+                        <h2>JUEVES 25 / SEPTIEMBRE</h2>
+                        <button class="download-btn">⏬Descargar programación</button>
+                    </div>
+                    <div class="turn-section">
+                        <h3 class="turn-title turn-1">TURNO 1: 8:00 AM - 1:00 PM</h3>
+                        <div class="schedule-table-container">
+                             <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Parque Caldas</td><td>Líder de la jornada</td><td>Jarvi Molano</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Evelyn Medina</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Jhon Valencia</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Gisel Rodriguez</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Viviana Lopez</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador externo</td><td>Luis Angel Acosta</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Jose Enriquez</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Carlos Betancurth</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Mayra Hinestroza</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Silvana Maria Rozo</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Jorge Luis Gueche</td></tr>
+                                    <tr><td>Stand Gobernación</td><td>Logística</td><td>Equipo coordinador</td></tr>
+                                    <tr><td>Agenda académica</td><td>Líder de la jornada</td><td>Julio Pineda</td></tr>
+                                    <tr><td>UNICAUCA - CIENCIAS HUMANAS</td><td>Acompañamiento académico</td><td>Diego Jimenez</td></tr>
+                                    <tr><td>UNICAUCA - CIENCIAS HUMANAS</td><td>Acompañamiento académico</td><td>José Fernando Ruíz López</td></tr>
+                                    <tr><td>UNIMAYOR - BICENTENARIO</td><td>Acompañamiento académico</td><td>Sebastian Restrepo</td></tr>
+                                    <tr><td>UNIMAYOR - BICENTENARIO</td><td>Acompañamiento académico</td><td>Luz Elena Laverde Urrea</td></tr>
+                                    <tr><td>SENA - CCYS</td><td>Acompañamiento académico</td><td>Andres Muñoz Simmonds</td></tr>
+                                    <tr><td>SENA - CCYS</td><td>Acompañamiento académico</td><td>Daniela Alejandra Mera Lopez</td></tr>
+                                    <tr><td>UNICAUCA - BICENTENARIO</td><td>Acompañamiento académico</td><td>Manuel Cordoba</td></tr>
+                                    <tr><td>UNICAUCA - BICENTENARIO</td><td>Acompañamiento académico</td><td>Javier Mariano Mera Rivera</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                     <div class="turn-section">
+                        <h3 class="turn-title turn-2">TURNO 2: 1:00 PM - 6:00 PM</h3>
+                        <div class="schedule-table-container">
+                            <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Parque Caldas</td><td>Líder de la jornada</td><td>Sergio Hoyos</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador interno</td><td>Olga</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Pablo Ruiz</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Yeni Ruiz</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Yeraldin Sanchez Campo</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Christian Camilo Erazo Muñoz</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Katherine Muñoz Velasco</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Miguel Santiago Angel Erazo</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Jennifer Alexandra Palacios Palacios</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Magally De Jesús Alegría Samboní</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Carolina Galves</td></tr>
+                                    <tr><td>Stand Gobernación</td><td>Logística</td><td>Equipo coordinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIERNES 26 -->
+            <section id="viernes" class="schedule-content">
+                 <div class="schedule-card">
+                    <div class="card-header">
+                        <h2>VIERNES 26 / SEPTIEMBRE</h2>
+                        <button class="download-btn">⏬Descargar programación</button>
+                    </div>
+                    <div class="turn-section">
+                        <h3 class="turn-title turn-1">TURNO 1: 8:00 AM - 1:00 PM</h3>
+                        <div class="schedule-table-container">
+                            <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Parque Caldas</td><td>Líder de la jornada</td><td>Sergio Hoyos</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Adriana Bolaños</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Claudia Lopez</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Jhohana Saavedra</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Lilian Keline Bambague</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Salir Yamile Obando</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Juliana Jimenez</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Diana Isabel Moran</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Omar Arboleda</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Marcela Betancourt</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Diego Jimenez</td></tr>
+                                    <tr><td>Stand Gobernación</td><td>Logística</td><td>Equipo coordinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="turn-section">
+                        <h3 class="turn-title turn-2">TURNO 2: 1:00 PM - 6:00 PM</h3>
+                        <div class="schedule-table-container">
+                            <table class="schedule-table">
+                                <thead><tr><th>LUGAR</th><th>ROL</th><th>ENCARGADO</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Parque Caldas</td><td>Líder de la jornada</td><td>Jarvi Molano</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Manuel Cordoba</td></tr>
+                                    <tr><td>Parque Caldas 1</td><td>Impulsador externo</td><td>Sebastian Restrepo</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Andres Muñoz Simmonds</td></tr>
+                                    <tr><td>Parque Caldas 2</td><td>Impulsador externo</td><td>Andres Felipe Samboni Perez</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Luz Elena Laverde Urrea</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Daniela Alejandra Mera Lopez</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Juan Diego Aza Arcos</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>José Fernando Ruíz López</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>María Fernanda Montenegro Mera</td></tr>
+                                    <tr><td>Parque Caldas 3</td><td>Impulsador interno</td><td>Javier Mariano Mera Rivera</td></tr>
+                                    <tr><td>Stand Gobernación</td><td>Logística</td><td>Equipo coordinador</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Búsqueda -->
+    <div id="search-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modal-results">
+                <h3>Resultados de la Búsqueda</h3>
+                <ul id="modal-results-list"></ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal de Descripción de Roles -->
+    <div id="roles-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3 style="display: block; text-align: center; margin-bottom: 1rem;">Descripción de Roles</h3>
+            <p style="text-align: center; margin-bottom: 1rem;">Consulta aquí las responsabilidades asociadas a cada rol para garantizar el éxito del evento.</p>
+             <div class="schedule-table-container">
+                <table id="roles-modal-table">
+                    <thead>
+                        <tr>
+                            <th>Rol</th>
+                            <th>Descripción de Tareas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                           <td>Impulsador externo</td>
+                           <td>Atraer activamente al público hacia el evento y sus actividades. Ubicado en puntos estratégicos, su objetivo es generar interés y dirigir visitantes.</td>
+                        </tr>
+                        <tr>
+                            <td>Impulsador interno</td>
+                            <td>Combinar la atención al público con la promoción activa de los stands. Invitar a los visitantes a participar, explicar los beneficios y la rifa mediante los stickers o sellos.</td>
+                        </tr>
+                        <tr>
+                            <td>Logística</td>
+                            <td>Encargado de supervisar Montaje y Desmontaje de la infraestructura y sus complementos por parte del operador logístico.</td>
+                        </tr>
+                        <tr>
+                            <td>Acompañamiento académico</td>
+                            <td>Brindar información clara y amable a los visitantes, resolver sus dudas sobre las actividades y asegurar una experiencia positiva en los sitios designados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Direcciones -->
+    <div id="address-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="modal-close">&times;</span>
+            <div id="address-modal-content">
+                <h3 id="address-place-name"></h3>
+                <p id="address-text"></p>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- DICCIONARIO DE DIRECCIONES ---
+        const addresses = {
+            'FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)': 'SAN JOSE - CALLE 5 #8-58',
+            'UNICOMFACAUCA': 'CALLE 4 #8-30',
+            'UNICAUCA - CIENCIAS HUMANAS': 'FACULTAD CIENCIAS HUMANAS Y SOCIALES - SEDE ALTERNA - CALLE 5 # 3-60',
+            'UNIMAYOR - BICENTENARIO': 'EDIFICIO BICENTENARIO - CARRERA 7 #2-41',
+            'SENA - CCYS': 'CENTRO DE COMERCIO Y SERVICIOS - CALLE 4 #2-80',
+            'UNICAUCA - BICENTENARIO': 'EDIFICIO BICENTENARIO - CARRERA 4 # 3-56',
+            'Parque Caldas 1': 'Carpa stands - Entrada y pórtico',
+            'Parque Caldas 2': 'Carpa conferencias - Entrada y pórtico',
+            'Parque Caldas 3': 'Carpa stands - dentro y costados'
+        };
+
+        // --- SELECCIÓN DE ELEMENTOS ---
+        const buttons = document.querySelectorAll('.day-btn');
+        const schedules = document.querySelectorAll('.schedule-content');
+        
+        // Modals
+        const searchInput = document.getElementById('search-input');
+        const searchModal = document.getElementById('search-modal');
+        const searchModalClose = searchModal.querySelector('.modal-close');
+        const modalResultsList = document.getElementById('modal-results-list');
+        
+        const helpBtn = document.getElementById('help-btn');
+        const rolesModal = document.getElementById('roles-modal');
+        const rolesModalClose = rolesModal.querySelector('.modal-close');
+
+        const addressModal = document.getElementById('address-modal');
+        const addressModalClose = addressModal.querySelector('.modal-close');
+        const addressPlaceName = document.getElementById('address-place-name');
+        const addressText = document.getElementById('address-text');
+
+
+        // --- FUNCIONALIDAD PARA MODAL DE DIRECCIONES ---
+        const openAddressModal = (placeName, address) => {
+            addressPlaceName.textContent = placeName;
+            addressText.textContent = address;
+            addressModal.style.display = 'block';
+        };
+        const closeAddressModal = () => { addressModal.style.display = 'none'; };
+
+        addressModalClose.addEventListener('click', closeAddressModal);
+        addressModal.addEventListener('click', (event) => { if (event.target === addressModal) closeAddressModal(); });
+
+        
+        // --- AGREGAR BOTONES DE DIRECCIÓN DINÁMICAMENTE ---
+        document.querySelectorAll('.schedule-table td:first-child').forEach(cell => {
+            const placeNameNode = cell.firstChild;
+            if (placeNameNode && placeNameNode.nodeType === Node.TEXT_NODE) {
+                const placeName = placeNameNode.textContent.trim();
+                const address = addresses[placeName];
+
+                if (address) {
+                    const btn = document.createElement('button');
+                    btn.className = 'address-btn';
+                    btn.textContent = 'DIRECCIÓN';
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        openAddressModal(placeName, address);
+                    };
+                    cell.appendChild(btn);
+                }
+            }
+        });
+
+        // --- NAVEGACIÓN POR DÍAS ---
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                buttons.forEach(btn => btn.classList.remove('active'));
+                schedules.forEach(schedule => schedule.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(button.dataset.day).classList.add('active');
+            });
+        });
+
+        // --- FUNCIONALIDAD DE BÚSQUEDA ---
+        const performSearch = () => {
+            const query = searchInput.value.trim().toLowerCase();
+            if (query.length < 2) {
+                if (searchModal.style.display === 'block') searchModal.style.display = 'none';
+                return;
+            }
+            let results = [];
+            document.querySelectorAll('.schedule-table tbody tr').forEach(row => {
+                const encargadoCell = row.querySelector('td:nth-child(3)');
+                if (encargadoCell) {
+                    const encargadoName = encargadoCell.textContent.trim().toLowerCase();
+                    if (encargadoName.includes(query)) {
+                        const dayTitle = row.closest('.schedule-card').querySelector('h2').textContent;
+                        const turnTitle = row.closest('.turn-section').querySelector('h3').textContent;
+                        const rol = row.querySelector('td:nth-child(2)').textContent;
+                        const lugar = row.querySelector('td:first-child').firstChild.textContent.trim();
+                        results.push({ day: dayTitle, turn: turnTitle, rol: rol, lugar: lugar, name: encargadoCell.textContent.trim() });
+                    }
+                }
+            });
+            displayResults(results, searchInput.value.trim());
+        };
+
+        const displayResults = (results, query) => {
+            modalResultsList.innerHTML = '';
+            const resultHeader = document.querySelector("#modal-results h3");
+            if (results.length > 0) {
+                const name = results[0].name; 
+                resultHeader.innerHTML = `Programación de: <strong style="color: var(--color-primario);">${name}</strong>`;
+                results.forEach(res => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div class="result-day">${res.day}</div>
+                        <div class="result-turn">${res.turn}</div>
+                        <div><strong>Lugar:</strong> ${res.lugar}</div>
+                        <div><strong>Rol:</strong> ${res.rol}</div>`;
+                    modalResultsList.appendChild(li);
+                });
+            } else {
+                resultHeader.textContent = 'Resultados de la Búsqueda';
+                modalResultsList.innerHTML = `<p style="text-align:center;">No se encontraron resultados para "<strong>${query}</strong>".</p>`;
+            }
+            searchModal.style.display = 'block';
+        };
+
+        searchInput.addEventListener('keyup', (event) => { if (event.key === 'Enter') performSearch(); });
+        
+        // --- MANEJO DE CIERRE DE MODALS ---
+        const closeSearchModal = () => { searchModal.style.display = 'none'; };
+        searchModalClose.addEventListener('click', closeSearchModal);
+        searchModal.addEventListener('click', (event) => { if (event.target === searchModal) closeSearchModal(); });
+        
+        const openRolesModal = () => { rolesModal.style.display = 'block'; };
+        const closeRolesModal = () => { rolesModal.style.display = 'none'; };
+        helpBtn.addEventListener('click', openRolesModal);
+        rolesModalClose.addEventListener('click', closeRolesModal);
+        rolesModal.addEventListener('click', (event) => { if (event.target === rolesModal) closeRolesModal(); });
+
+        // --- DESCARGAR COMO IMAGEN ---
+        document.querySelectorAll('.download-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const cardToCapture = e.target.closest('.schedule-card');
+                const dayTitle = cardToCapture.querySelector('h2').textContent.split('/')[0].trim().replace(/\s+/g, '-');
+                html2canvas(cardToCapture, { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `Programacion-${dayTitle}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                }).catch(err => console.error("Error al generar la imagen:", err));
+            });
+        });
+    });
+</script>
+</body>
+</html>
