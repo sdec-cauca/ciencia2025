@@ -11,6 +11,10 @@
 
     <!-- Librería para convertir HTML a Imagen -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Librería para Alertas (NUEVO) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
         /* --- Estilos Generales --- */
         :root {
@@ -37,6 +41,11 @@
             background-attachment: fixed;
             padding: 2rem;
             min-height: 100vh;
+        }
+        
+        /* Estilo para que la fuente de la alerta coincida con la página */
+        .swal2-popup {
+            font-family: 'Montserrat', sans-serif;
         }
 
         /* --- Contenedor Principal --- */
@@ -695,6 +704,15 @@
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+
+        // --- ALERTA INICIAL (NUEVO) ---
+        Swal.fire({
+            title: 'Aviso Importante',
+            text: 'Si el horario no es de su conformidad por actividades, puede buscar reemplazo internamente.',
+            icon: 'warning', // 'warning' muestra un ícono de advertencia (amarillo/rojo)
+            confirmButtonText: 'Entendido'
+        });
+
         // --- DICCIONARIO DE DIRECCIONES ---
         const addresses = {
             'FUP (FUNDACIÓN UNIVERSITARIA DE POPAYÁN)': 'SAN JOSE - CALLE 5 #8-58 - ZONA CENTRO',
